@@ -116,7 +116,7 @@ function stepIdFromEvent(label?: string, type?: string): string | null {
 
 function stepTitle(id: string, targetLanguage: string): string {
   const key = `progressSteps.${id}`;
-  const translated = i18n.t(key, id === 'translate' ? { language: targetLanguage } : undefined);
+  const translated = i18n.t(key, id === 'translate' ? { language: targetLanguage } : {});
   if (translated !== key) return translated;
   // Unknown step: fall back to the coarse group name so we never render a raw key.
   const group = id.split('.')[0];
